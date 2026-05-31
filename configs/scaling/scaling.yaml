@@ -1,0 +1,204 @@
+# Scaling Configuration for Model Genesis Agent
+
+## Parallel Execution Settings
+
+```yaml
+execution:
+  parallelism:
+    max_concurrent_jobs: 100
+    queue_backend: "ray"  # Options: ray, k8s, slurm, local
+    job_timeout_minutes: 60
+    
+  resource_aware:
+    gpu_memory_gb: 16
+    cpu_per_job: 2
+    data_cache_dir: "/mnt/fast-storage/crypto-data"
+    max_data_cache_gb: 500
+    
+  rate_limits:
+    ccxt_calls_per_minute: 120
+    api_retry_attempts: 3
+    backoff_factor: 2.0
+```
+
+## Experiment Tracking
+
+```yaml
+experiment_tracking:
+  backend: "mlflow"  # Options: mlflow, wandb, dvclive
+  
+  mlflow:
+    tracking_uri: "http://localhost:5000"
+    registry_uri: "sqlite:///mlflow.db"
+    
+  wandb:
+    project: "model-genesis"
+    entity: "your-team"
+    
+  auto_log:
+    code_snapshot: true
+    data_version: true
+    environment_hash: true
+    git_commit: true
+    config_diff: true
+    
+  metrics:
+    log_interval_steps: 10
+    save_checkpoints: true
+    checkpoint_interval_epochs: 5
+```
+
+## Model Registry
+
+```yaml
+model_registry:
+  versioning: "semantic"  # semantic, timestamp, hash
+  
+  storage:
+    type: "s3"  # s3, gcs, local
+    bucket: "model-registry"
+    prefix: "models/"
+    
+  promotion_criteria:
+    out_of_sample_sharpe: "> 1.2"
+    max_drawdown: "< 0.2"
+    min_samples: 1000
+    stability_score: "> 0.7"
+    
+  retention:
+    keep_failed_runs: false
+    keep_intermediate: false
+    max_models_per_experiment: 10
+```
+
+## Search Strategies
+
+```yaml
+search_strategies:
+  grid_random:
+    enabled: true
+    grid_points: 10
+    random_samples: 50
+    
+  evolutionary:
+    enabled: true
+    population_size: 50
+    generations: 20
+    mutation_rate: 0.3
+    crossover_rate: 0.7
+    elitism_count: 5
+    
+  bayesian:
+    enabled: true
+    n_initial_points: 20
+    acquisition_function: "ei"  # ei, ucb, poi
+    kernel: "matern52"
+    
+  nas:
+    enabled: false
+    controller_type: "lstm"
+    training_episodes: 100
+    num_architectures_sampled: 10
+```
+
+## Resource Quotas
+
+```yaml
+quotas:
+  daily:
+    max_gpu_hours: 100
+    max_experiments: 500
+    max_data_downloads_gb: 50
+    
+  per_experiment:
+    max_models: 100
+    max_training_time_hours: 4
+    max_memory_gb: 32
+    
+  priority:
+    high:
+      gpu_allocation: 0.5
+      max_queue_wait_minutes: 5
+    normal:
+      gpu_allocation: 0.4
+      max_queue_wait_minutes: 30
+    low:
+      gpu_allocation: 0.1
+      max_queue_wait_minutes: 120
+```
+
+## Data Management
+
+```yaml
+data:
+  sources:
+    ccxt:
+      enabled: true
+      exchanges: ["binance", "okx", "bybit", "coinbase"]
+      timeframes: ["1m", "5m", "15m", "1h", "4h", "1d"]
+      
+    onchain:
+      enabled: true
+      providers: ["dune", "flipside", "glassnode"]
+      
+    derivatives:
+      enabled: true
+      sources: ["coinalyze", "laevitas"]
+      
+  caching:
+    enabled: true
+    cache_dir: "/data/cache"
+    ttl_hours: 24
+    compression: "gzip"
+    
+  validation:
+    check_gaps: true
+    max_gap_minutes: 5
+    check_duplicates: true
+    validate_timestamps: true
+```
+
+## Reporting
+
+```yaml
+reporting:
+  summary:
+    generate_on_completion: true
+    include_plots: true
+    top_n_models: 10
+    
+  plots:
+    performance_curves: true
+    drawdown_analysis: true
+    feature_importance: true
+    correlation_matrix: true
+    
+  export:
+    formats: ["html", "pdf", "json"]
+    output_dir: "./reports"
+    
+  notifications:
+    slack_webhook: "${SLACK_WEBHOOK_URL}"
+    email_smtp: "${SMTP_SERVER}"
+    trigger_events: ["experiment_complete", "model_promoted", "error"]
+```
+
+## Safety & Governance
+
+```yaml
+safety:
+  circuit_breakers:
+    max_loss_percent: 5.0
+    max_positions: 10
+    max_leverage: 3.0
+    
+  approval_required:
+    live_trading: true
+    large_position_changes: true
+    new_exchanges: true
+    
+  audit:
+    log_all_decisions: true
+    retain_logs_days: 365
+    compliance_checks: true
+```

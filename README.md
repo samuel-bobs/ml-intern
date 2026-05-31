@@ -9,7 +9,42 @@
 
 # ML Intern
 
-An ML intern that autonomously researches, writes, and ships good quality ML related code using the Hugging Face ecosystem — with deep access to docs, papers, datasets, and cloud compute.
+## Generalist Model-Genesis Agent
+
+An autonomous ML research agent that **conceives, builds, evaluates, and iterates on thousands of ML models** - with crypto trading as one of many possible domains.
+
+This agent doesn't just code - it reasons from first principles across financial theory, ML research, statistical rigor, and domain specifics to generate novel model architectures without predefined templates.
+
+### Core Capabilities
+
+- **Knowledge-Driven**: Queries embedded knowledge bases (financial theory, ML architectures, crypto specifics, statistical methods) via semantic search
+- **Hypothesis Generation**: Creates model specs through analogy, composition, evolution, and first-principles reasoning
+- **Parallel Execution**: Orchestrates hundreds of concurrent training jobs with resource-aware scheduling
+- **Meta-Evaluation**: Ranks models by robustness, stability, and statistical significance - not just peak performance
+- **Self-Improvement**: Learns from failures, updates internal patterns, proposes next-generation experiments
+
+### Architecture: Model Genesis Loop
+
+```
+Problem Understanding -> Hypothesis Engine -> Parallel Training -> Meta-Analysis -> Self-Improvement
+```
+
+1. **Problem Understanding**: Parse natural language into data needs, hypotheses, evaluation criteria
+2. **Hypothesis Engine**: Generate models via analogy, composition, evolution, first principles
+3. **Parallel Training**: Launch 100s of jobs with walk-forward validation
+4. **Meta-Analysis**: Aggregate results, apply statistical safeguards, rank by robustness
+5. **Self-Improvement**: Critique failures, update knowledge, propose next experiments
+
+### Knowledge Domains
+
+| Domain | Topics |
+|--------|--------|
+| Financial Theory | EMH, portfolio theory, market microstructure, derivatives pricing |
+| ML Research | TCN, TFT, PatchTST, RL, ensembles, meta-learning |
+| Crypto Specifics | 24/7 markets, on-chain metrics, perps funding, liquidation cascades |
+| Statistical Rigor | Walk-forward CV, deflated Sharpe, concept drift, multiple testing |
+
+---
 
 ## Quick Start
 

@@ -1,75 +1,59 @@
-# Python-generated files
+```gitignore
+# Python
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.ENV
+.ENV.*
+.python-version
 .pytest_cache/
 .mypy_cache/
-.tox/
 .coverage
-htmlcov/
-.ipynb_checkpoints/
+coverage/
 
-# Virtual environments
-.venv/
-venv/
-ENV/
-env/
+# Logs
+*.log
 
-# Environment and Secrets
+# Environment variables
 .env
 .env.local
 .env.*
-!.env.example
-*.local
-credentials*.json
+!env_sample
+!example.env
 
-# OS-specific
-.DS_Store
-Thumbs.db
-*.swp
-
-# IDE-specific
+# IDE
 .vscode/
 .idea/
-.cursor/
-.history/
-*.sublime-project
-*.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
 
-# Frontend (Node.js)
-frontend/node_modules/
-frontend/dist/
-frontend/.cache/
-frontend/*.local
-frontend/.eslintcache
-frontend/npm-debug.log*
-frontend/yarn-debug.log*
-frontend/yarn-error.log*
+# Build and distribution
+dist/
+build/
+*.egg-info/
+.sass-cache/
+.well-known/
+coverage/
+htmlcov/
 
-# Docker
-.docker/
+# Testing
+.pytest_cache/
+.hypothesis/
 
-# Eval (stale)
-eval/
-
-# Project-specific
-scratch/
-session_logs/
-/logs
-hf-agent-leaderboard/
-skills/
-.claude/
-*.jsonl
-*.csv
-
-# ML / Data
-data/
-datasets/
-models/
-checkpoint-*/
-runs/
-wandb/
-frontend/tsconfig.tsbuildinfo
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+```
